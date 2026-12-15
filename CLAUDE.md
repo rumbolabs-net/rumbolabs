@@ -36,6 +36,9 @@ six products. Live in production.
 - **Each card borrows a little of its product's identity** via a class named after the
   product (`card draftmark`, …): its logo mark in the icon tile, heading typography, and one
   faint background motif. System font stacks only (`--serif`, `--mono`); no web fonts.
+- **Hero "for …" rotator:** one phrase per product under the headline, styled like that product
+  (`.for .ph.<product>`, reusing its `.icon` tile). Adding a product means adding a phrase there
+  and to the `.sr-only` sentence after it. Without JS the first phrase stays static.
 - **Social share image:** `public/og.png` is rendered from `og/og.html` (render command in its
   header comment). When products change, update the template's pills, re-render, and bump the
   `?v=` on `og:image`/`twitter:image`.

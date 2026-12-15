@@ -170,7 +170,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .blob, .star, .reveal { animation: none !important; transition: none !important; }
+      .blob, .star, .reveal, .for .ph { animation: none !important; transition: none !important; }
       html { scroll-behavior: auto; }
     }
 
@@ -325,7 +325,7 @@
     .draftmark h3 { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; letter-spacing: -.02em; }
     .draftmark h3 em { color: var(--c-ink); }
     .draftmark .more { font-family: var(--mono); font-weight: 500; text-transform: lowercase; }
-    .draftmark::after {
+    .card.draftmark::after {
       content: "#"; top: 10px; right: 26px;
       font: 400 7rem/1 var(--mono); color: var(--c); opacity: .2;
     }
@@ -334,7 +334,7 @@
     .pixelvault { --c-ink: var(--pixelvault-ink); }
     .pixelvault .icon { background: var(--pixelvault-bg); color: var(--pixelvault); border-radius: 12px; }
     .pixelvault h3 { font-weight: 800; letter-spacing: -.045em; }
-    .pixelvault::after {
+    .card.pixelvault::after {
       content: ""; top: 0; right: 0; width: 220px; height: 160px;
       background: conic-gradient(from 270deg at 4px 4px, var(--c) 25%, transparent 0) 0 0 / 9px 9px;
       -webkit-mask: radial-gradient(circle at top right, #000, transparent 70%);
@@ -346,7 +346,7 @@
     .contentvitals { --c-ink: var(--contentvitals-ink); }
     .contentvitals .icon { background: var(--contentvitals-bg); color: var(--contentvitals); border-radius: 13px; }
     .contentvitals h3 .w { color: var(--c-ink); }
-    .contentvitals::after {
+    .card.contentvitals::after {
       content: ""; top: 26px; right: 0; width: 260px; height: 70px;
       background: var(--c);
       -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 70'%3E%3Cpolyline points='0,35 150,35 162,35 172,14 186,58 200,4 214,48 222,35 260,35' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat, linear-gradient(to left, #000 45%, transparent);
@@ -377,7 +377,7 @@
     .pecia .icon { background: var(--pecia-bg); color: var(--pecia-leaf); border-radius: 16px; }
     .pecia h3 { font-weight: 400; letter-spacing: -.03em; font-size: 1.55rem; }
     .pecia .badge { background: var(--pecia-leaf); color: var(--pecia-bg); }
-    .pecia::after {
+    .card.pecia::after {
       content: ""; top: 0; right: 0; width: 240px; height: 170px;
       background: radial-gradient(circle, var(--c) 1px, transparent 1.6px) 0 0 / 16px 16px;
       -webkit-mask: radial-gradient(circle at top right, #000, transparent 70%);
@@ -396,6 +396,41 @@
     .scrollclub h3 { font-weight: 700; letter-spacing: -.035em; }
     .scrollclub .badge { background: var(--scrollclub-yellow); color: var(--scrollclub-line); }
     .card.scrollclub:hover { box-shadow: 8px 8px 0 var(--c); border-color: var(--ink); }
+
+    /* ---------- hero "for …" rotator: one phrase per product, in that product's style ---------- */
+    .for {
+      margin-top: 18px; height: 1.5em; display: flex; align-items: baseline; gap: .35em;
+      font-size: clamp(1.15rem, 3vw, 1.9rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.3;
+      color: var(--ink-soft);
+    }
+    .for .rot { display: inline-grid; min-width: 0; }
+    .for .ph { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: .4em; white-space: nowrap; color: var(--c-ink); }
+    .for .ph[hidden] { display: none; }
+    /* mini logo tile: reuses each product's .icon tile styles, resized */
+    .for .ph .icon {
+      flex: none; display: grid; place-items: center; margin: 0;
+      font-size: .55em; width: 2.1em; height: 2.1em; border-radius: .5em; box-shadow: none;
+    }
+    .for .ph.draftmark .icon { display: flex; border-radius: .2em; }
+    .for .ph.joblane .icon { font-size: .8em; width: 1.45em; height: 1.45em; border-radius: .35em; box-shadow: inset 0 0 0 1.5px var(--joblane-ink); }
+    .for .ph .icon svg { width: 70%; height: 70%; display: block; }
+    .for .ph.scrollclub .icon svg { width: 100%; height: 100%; }
+    .for .ph.draftmark { font-family: var(--serif); font-style: italic; font-weight: 400; }
+    .for .ph.pixelvault { font-weight: 800; letter-spacing: -.045em; }
+    .for .ph.joblane { font-weight: 800; letter-spacing: -.035em; }
+    .for .ph.pecia { font-weight: 400; letter-spacing: -.03em; }
+    .for .ph.scrollclub { font-weight: 700; letter-spacing: -.035em; }
+    .for .ph.in  { animation: ph-in .5s cubic-bezier(.22,1,.36,1) both; }
+    .for .ph.out { animation: ph-out .3s cubic-bezier(.5,0,.75,0) both; }
+    @keyframes ph-in  { from { opacity: 0; transform: translateY(.6em); filter: blur(4px); } }
+    @keyframes ph-out { to   { opacity: 0; transform: translateY(-.6em); filter: blur(4px); } }
+    /* fixed height so phrases in different fonts never nudge the content below;
+       narrow screens reserve two lines for the longer phrases */
+    @media (max-width: 640px) {
+      .for { align-items: flex-start; height: 2.7em; }
+      .for .ph { white-space: normal; align-items: flex-start; }
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
     /* ---------- about ---------- */
     .about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
@@ -443,6 +478,17 @@
       <div class="wrap">
         <span class="eyebrow">Independent software studio</span>
         <h1>We build small, <span class="grad">sharp</span> software products.</h1>
+        <p class="for" aria-hidden="true">for
+          <span class="rot">
+            <span class="ph draftmark"><span class="icon">d<span>m</span></span>people who think in markdown</span>
+            <span class="ph pixelvault" hidden><span class="icon"><svg viewBox="0 0 200 200"><g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="60" stroke-width="14"/><path stroke-width="12" d="M100 15v21M100 44v112M100 164v21M15 100h21M44 100h112M164 100h21"/></g><circle cx="100" cy="30" r="12" fill="currentColor"/></svg></span>AI agents that need media URLs</span>
+            <span class="ph contentvitals" hidden><span class="icon"><svg viewBox="0 0 32 32"><polyline points="2,16 8,16 10,10 14,22 18,8 22,20 24,16 30,16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>content that needs a check-up</span>
+            <span class="ph joblane" hidden><span class="icon">j</span>applying less, but better</span>
+            <span class="ph pecia" hidden><span class="icon"><svg viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M9 26V15a9 9 0 0 1 9-9h5v11a9 9 0 0 1-9 9ZM12 12h8v2h-8Zm0 4h8v2h-8Zm0 4h5v2h-5Z"/></svg></span>readers who buy secondhand</span>
+            <span class="ph scrollclub" hidden><span class="icon"><svg viewBox="0 0 64 64"><rect class="sc-tile" x="2" y="2" width="60" height="60" rx="16"/><circle class="sc-track" cx="32" cy="32" r="17"/><circle class="sc-arc" cx="32" cy="32" r="17" stroke-dasharray="77 107" transform="rotate(-90 32 32)"/></svg></span>friends who want to put the phone down</span>
+          </span>
+        </p>
+        <p class="sr-only">For people who think in markdown, AI agents that need media URLs, content that needs a check-up, applying less but better, readers who buy secondhand, and friends who want to put the phone down.</p>
         <p class="lede">
           RumboLabs is a maker-run studio. We pick real problems, ship focused tools,
           and sweat the details so you don't have to. Here's what we're building.
@@ -572,6 +618,32 @@
       }
     }, { threshold: 0.15 });
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    // hero "for …" rotator — progressive enhancement: without JS the first phrase stays
+    (() => {
+      const line = document.querySelector(".for");
+      if (!line) return;
+      const phrases = [...line.querySelectorAll(".ph")];
+      const still = matchMedia("(prefers-reduced-motion: reduce)");
+      let i = 0, paused = false;
+      line.addEventListener("mouseenter", () => { paused = true; });
+      line.addEventListener("mouseleave", () => { paused = false; });
+      setInterval(() => {
+        if (paused || document.hidden) return;
+        const cur = phrases[i];
+        i = (i + 1) % phrases.length;
+        const next = phrases[i];
+        if (still.matches) {
+          cur.hidden = true;
+        } else {
+          cur.classList.replace("in", "out") || cur.classList.add("out");
+          cur.addEventListener("animationend", () => { cur.hidden = true; cur.classList.remove("out"); }, { once: true });
+        }
+        next.classList.remove("out");
+        next.hidden = false;
+        next.classList.add("in");
+      }, 2600);
+    })();
   </script>
 </body>
 </html>
