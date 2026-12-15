@@ -404,11 +404,13 @@
       color: var(--ink-soft);
     }
     .for .rot { display: inline-grid; min-width: 0; }
-    .for .ph { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: .4em; white-space: nowrap; color: var(--c-ink); }
+    /* the phrase text sets the baseline "for" aligns to; the logo tile opts out (align-self) so an
+       SVG tile with no text can't drag the baseline down to its bottom edge */
+    .for .ph { grid-area: 1 / 1; display: inline-flex; align-items: baseline; gap: .4em; white-space: nowrap; color: var(--c-ink); }
     .for .ph[hidden] { display: none; }
     /* mini logo tile: reuses each product's .icon tile styles, resized */
     .for .ph .icon {
-      flex: none; display: grid; place-items: center; margin: 0;
+      flex: none; align-self: center; display: grid; place-items: center; margin: 0;
       font-size: .55em; width: 2.1em; height: 2.1em; border-radius: .5em; box-shadow: none;
     }
     .for .ph.draftmark .icon { display: flex; border-radius: .2em; }
@@ -416,7 +418,7 @@
     .for .ph .icon svg { width: 70%; height: 70%; display: block; }
     .for .ph.scrollclub .icon svg { width: 100%; height: 100%; }
     .for .ph.draftmark { font-family: var(--serif); font-style: italic; font-weight: 400; }
-    .for .ph.pixelvault { font-weight: 800; letter-spacing: -.045em; }
+    .for .ph.pixelvault { font-weight: 400; }
     .for .ph.joblane { font-weight: 800; letter-spacing: -.035em; }
     .for .ph.pecia { font-weight: 400; letter-spacing: -.03em; }
     .for .ph.scrollclub { font-weight: 700; letter-spacing: -.035em; }
@@ -427,8 +429,11 @@
     /* fixed height so phrases in different fonts never nudge the content below;
        narrow screens reserve two lines for the longer phrases */
     @media (max-width: 640px) {
-      .for { align-items: flex-start; height: 2.7em; }
-      .for .ph { white-space: normal; align-items: flex-start; }
+      .for { height: 2.7em; }
+      .for .ph { white-space: normal; }
+      /* phrases can wrap here: pin the tile to the first line instead of centring it on both */
+      .for .ph .icon { align-self: flex-start; margin-top: .13em; }
+      .for .ph.joblane .icon { margin-top: .09em; }
     }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
