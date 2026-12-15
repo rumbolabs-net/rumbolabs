@@ -36,6 +36,9 @@ six products. Live in production.
 - **Each card borrows a little of its product's identity** via a class named after the
   product (`card draftmark`, …): its logo mark in the icon tile, heading typography, and one
   faint background motif. System font stacks only (`--serif`, `--mono`); no web fonts.
+- **Social share image:** `public/og.png` is rendered from `og/og.html` (render command in its
+  header comment). When products change, update the template's pills, re-render, and bump the
+  `?v=` on `og:image`/`twitter:image`.
 - **Outbound product links must carry UTMs** for referral attribution:
   `?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=hero-card`
   (use `utm_content=footer` for footer links). Keep this consistent for any new link.
