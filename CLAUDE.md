@@ -6,13 +6,14 @@ Guidance for AI assistants working in this repository.
 
 The **RumboLabs umbrella site** — a single-page, static marketing site for
 [rumbolabs.net](https://rumbolabs.net) that introduces the studio and links to its
-five products. Live in production.
+six products. Live in production.
 
 - **Studio identity:** independent, **bootstrapped (no VC)**, based in **Barcelona,
   Spain**, **AI-native but privacy-first** ("your data is yours, never the product"),
   grows organically.
 - **Products:** Draftmark (draftmark.app), PixelVault (pixelvault.dev),
-  ContentVitals (contentvitals.ai), Joblane (joblane.ai), Pecia (pecia.app).
+  ContentVitals (contentvitals.ai), Joblane (joblane.ai), Pecia (pecia.app),
+  Scroll Club (scrollclub.app).
 
 ## Architecture (read before editing)
 
@@ -28,8 +29,13 @@ five products. Live in production.
 ## Conventions
 
 - **Per-product color** is a CSS variable (`--draftmark`, `--pixelvault`,
-  `--contentvitals`, `--joblane`, `--pecia`) and each card sets `style="--c: var(--<product>)"`.
-  Reuse this pattern; don't hardcode hex values in markup.
+  `--contentvitals`, `--joblane`, `--pecia`, `--scrollclub`) and each card sets `style="--c: var(--<product>)"`.
+  Reuse this pattern; don't hardcode hex values in markup. These match each product's real
+  brand accent (with `--<product>-ink` for legible text and `--<product>-bg` for its home
+  surface). The hero gradient, blobs and logo star use the separate `--glow-*` umbrella palette.
+- **Each card borrows a little of its product's identity** via a class named after the
+  product (`card draftmark`, …): its logo mark in the icon tile, heading typography, and one
+  faint background motif. System font stacks only (`--serif`, `--mono`); no web fonts.
 - **Outbound product links must carry UTMs** for referral attribution:
   `?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=hero-card`
   (use `utm_content=footer` for footer links). Keep this consistent for any new link.

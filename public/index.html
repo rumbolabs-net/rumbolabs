@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>RumboLabs — AI-native software studio in Barcelona</title>
-  <meta name="description" content="RumboLabs is an independent, bootstrapped studio in Barcelona building small, sharp, AI-native and privacy-first software: Draftmark, PixelVault, ContentVitals, Joblane, and Pecia." />
+  <meta name="description" content="RumboLabs is an independent, bootstrapped studio in Barcelona building small, sharp, AI-native and privacy-first software: Draftmark, PixelVault, ContentVitals, Joblane, Pecia, and Scroll Club." />
   <link rel="canonical" href="https://rumbolabs.net/" />
   <meta name="theme-color" content="#fdf9f3" />
 
@@ -69,7 +69,8 @@
           { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareApplication", "name": "PixelVault", "url": "https://pixelvault.dev", "applicationCategory": "DeveloperApplication", "description": "Agent-first image hosting — upload via API and get instant CDN URLs." } },
           { "@type": "ListItem", "position": 3, "item": { "@type": "SoftwareApplication", "name": "ContentVitals", "url": "https://contentvitals.ai", "applicationCategory": "BusinessApplication", "description": "AI agents that monitor your content's vital signs and tell you exactly how to fix SEO issues." } },
           { "@type": "ListItem", "position": 4, "item": { "@type": "SoftwareApplication", "name": "Joblane", "url": "https://joblane.ai", "applicationCategory": "BusinessApplication", "description": "An AI job-application copilot: honest Apply/Stretch/Skip verdicts plus a tailored CV and cover letter from your real experience." } },
-          { "@type": "ListItem", "position": 5, "item": { "@type": "SoftwareApplication", "name": "Pecia", "url": "https://pecia.app", "applicationCategory": "LifestyleApplication", "inLanguage": "es", "description": "Your reading library and what to read next, secondhand — Pecia tracks used-book prices for every title, in any edition, shipping included." } }
+          { "@type": "ListItem", "position": 5, "item": { "@type": "SoftwareApplication", "name": "Pecia", "url": "https://pecia.app", "applicationCategory": "LifestyleApplication", "inLanguage": "es", "description": "Your reading library and what to read next, secondhand — Pecia tracks used-book prices for every title, in any edition, shipping included." } },
+          { "@type": "ListItem", "position": 6, "item": { "@type": "SoftwareApplication", "name": "Scroll Club", "url": "https://scrollclub.app", "applicationCategory": "LifestyleApplication", "description": "A screen time league for friends: share one daily total, lowest average takes the round, and the highest average buys dinner." } }
         ]
       }
     ]
@@ -88,12 +89,23 @@
       --line: #eadfce;
       --card: #ffffff;
 
-      /* per-product colors */
-      --draftmark: #ff6b5c;
-      --pixelvault: #7c5cff;
-      --contentvitals: #12b98a;
-      --joblane: #f5a623;
-      --pecia: #4a7a63;
+      /* umbrella decoration palette (hero gradient, blobs, logo star) */
+      --glow-1: #ff6b5c;
+      --glow-2: #7c5cff;
+      --glow-3: #12b98a;
+
+      /* per-product brand tokens, taken from each product's own site.
+         --<p> is the accent, --<p>-ink a legible text shade of it, --<p>-bg its home surface */
+      --draftmark: #c8b89a;      --draftmark-ink: #8a7a66;     --draftmark-bg: #0d0d0d;  --draftmark-fg: #e8e6e1;
+      --pixelvault: #e4a44c;     --pixelvault-ink: #a86f1f;    --pixelvault-bg: #08090c;
+      --contentvitals: #10b981;  --contentvitals-ink: #0b8a60; --contentvitals-bg: #0f172a;
+      --joblane: #c0562f;        --joblane-ink: #9c4322;       --joblane-bg: #faf3e8;
+      --pecia: #2f6b4f;          --pecia-ink: #2f6b4f;         --pecia-bg: #26473a;      --pecia-leaf: #dce8d6;
+      --scrollclub: #ff5a36;     --scrollclub-ink: #d63d1b;    --scrollclub-bg: #fff3d6; --scrollclub-line: #1d1b17;
+      --scrollclub-track: #efe6cf; --scrollclub-yellow: #ffd23f;
+
+      --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
       --radius: 22px;
       --shadow: 0 18px 40px -22px rgba(40, 30, 20, .35);
@@ -111,6 +123,13 @@
         --card: #1f1a14;
         --shadow: 0 18px 40px -22px rgba(0, 0, 0, .7);
         --shadow-lift: 0 30px 60px -24px rgba(0, 0, 0, .8);
+
+        --draftmark-ink: #c8b89a;
+        --pixelvault-ink: #e4a44c;
+        --contentvitals-ink: #10b981;
+        --joblane-ink: #e07a52;
+        --pecia-ink: #9fbba2;
+        --scrollclub-ink: #ff7a5c;
       }
     }
 
@@ -141,9 +160,9 @@
       pointer-events: none;
       animation: drift 18s ease-in-out infinite alternate;
     }
-    .blob.b1 { width: 420px; height: 420px; background: var(--draftmark);  top: -120px; left: -100px; }
-    .blob.b2 { width: 380px; height: 380px; background: var(--pixelvault); top: 30%; right: -140px; animation-delay: -6s; }
-    .blob.b3 { width: 340px; height: 340px; background: var(--contentvitals); bottom: -120px; left: 20%; animation-delay: -11s; }
+    .blob.b1 { width: 420px; height: 420px; background: var(--glow-1); top: -120px; left: -100px; }
+    .blob.b2 { width: 380px; height: 380px; background: var(--glow-2); top: 30%; right: -140px; animation-delay: -6s; }
+    .blob.b3 { width: 340px; height: 340px; background: var(--glow-3); bottom: -120px; left: 20%; animation-delay: -11s; }
 
     @keyframes drift {
       from { transform: translate(0, 0) scale(1); }
@@ -168,7 +187,7 @@
       text-decoration: none;
     }
     .star {
-      display: inline-block; font-size: 1.1rem; color: var(--draftmark);
+      display: inline-block; font-size: 1.1rem; color: var(--glow-1);
       animation: spin 9s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -197,7 +216,7 @@
       max-width: 16ch;
     }
     h1 .grad {
-      background: linear-gradient(100deg, var(--draftmark), var(--pixelvault) 45%, var(--contentvitals));
+      background: linear-gradient(100deg, var(--glow-1), var(--glow-2) 45%, var(--glow-3));
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .lede {
@@ -237,7 +256,9 @@
 
     .card {
       --c: var(--ink);
+      --c-ink: var(--c);
       position: relative;
+      isolation: isolate;
       display: block;
       background: var(--card);
       border: 1px solid var(--line);
@@ -271,10 +292,10 @@
       font-size: 1.4rem; letter-spacing: -.01em;
       display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    .card .domain { color: var(--c); font-weight: 600; font-size: .92rem; margin-top: 2px; }
+    .card .domain { color: var(--c-ink); font-weight: 600; font-size: .92rem; margin-top: 2px; }
     .card p { color: var(--ink-soft); margin-top: 14px; }
     .card .more {
-      margin-top: 18px; font-weight: 600; font-size: .92rem; color: var(--c);
+      margin-top: 18px; font-weight: 600; font-size: .92rem; color: var(--c-ink);
       display: inline-flex; align-items: center; gap: 6px;
     }
     .card .more .arrow { transition: transform .2s; }
@@ -285,6 +306,96 @@
       padding: 4px 10px; border-radius: 999px;
       background: var(--c); color: #fff;
     }
+
+    /* ---------- per-product touches: each card borrows a little of its product's identity ---------- */
+    .card::after { position: absolute; z-index: -1; pointer-events: none; }
+    .card .icon svg { display: block; width: 30px; height: 30px; }
+    .draftmark .icon, .pixelvault .icon, .contentvitals .icon {
+      box-shadow: 0 10px 22px -10px var(--c), inset 0 0 0 1px rgb(255 255 255 / .08);
+    }
+
+    /* Draftmark: black + beige, serif display with an italic accent, mono UI */
+    .draftmark { --c-ink: var(--draftmark-ink); }
+    .draftmark .icon {
+      display: flex; justify-content: center; align-items: center;
+      background: var(--draftmark-bg); color: var(--draftmark-fg); border-radius: 4px;
+      font: 500 1.15rem/1 var(--mono); letter-spacing: -.06em;
+    }
+    .draftmark .icon span { color: var(--draftmark); }
+    .draftmark h3 { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; letter-spacing: -.02em; }
+    .draftmark h3 em { color: var(--c-ink); }
+    .draftmark .more { font-family: var(--mono); font-weight: 500; text-transform: lowercase; }
+    .draftmark::after {
+      content: "#"; top: 10px; right: 26px;
+      font: 400 7rem/1 var(--mono); color: var(--c); opacity: .2;
+    }
+
+    /* PixelVault: amber crosshair on near-black, heavy tight grotesque, pixel field */
+    .pixelvault { --c-ink: var(--pixelvault-ink); }
+    .pixelvault .icon { background: var(--pixelvault-bg); color: var(--pixelvault); border-radius: 12px; }
+    .pixelvault h3 { font-weight: 800; letter-spacing: -.045em; }
+    .pixelvault::after {
+      content: ""; top: 0; right: 0; width: 220px; height: 160px;
+      background: conic-gradient(from 270deg at 4px 4px, var(--c) 25%, transparent 0) 0 0 / 9px 9px;
+      -webkit-mask: radial-gradient(circle at top right, #000, transparent 70%);
+      mask: radial-gradient(circle at top right, #000, transparent 70%);
+      opacity: .45;
+    }
+
+    /* ContentVitals: green pulse on slate, two-tone wordmark, heartbeat line */
+    .contentvitals { --c-ink: var(--contentvitals-ink); }
+    .contentvitals .icon { background: var(--contentvitals-bg); color: var(--contentvitals); border-radius: 13px; }
+    .contentvitals h3 .w { color: var(--c-ink); }
+    .contentvitals::after {
+      content: ""; top: 26px; right: 0; width: 260px; height: 70px;
+      background: var(--c);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 70'%3E%3Cpolyline points='0,35 150,35 162,35 172,14 186,58 200,4 214,48 222,35 260,35' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat, linear-gradient(to left, #000 45%, transparent);
+      -webkit-mask-composite: source-in;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 70'%3E%3Cpolyline points='0,35 150,35 162,35 172,14 186,58 200,4 214,48 222,35 260,35' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat, linear-gradient(to left, #000 45%, transparent);
+      mask-composite: intersect;
+      opacity: .45;
+    }
+
+    /* Joblane: terracotta tile with the italic j, chunky grotesque, hand-drawn underline */
+    .joblane { --c-ink: var(--joblane-ink); }
+    .joblane .icon {
+      background: var(--joblane); color: var(--joblane-bg); border-radius: 13px;
+      box-shadow: 0 10px 22px -10px var(--c), inset 0 0 0 2px var(--joblane-ink);
+      font: italic 400 2rem/1 var(--serif);
+    }
+    .joblane h3 { font-weight: 800; letter-spacing: -.035em; }
+    .joblane .mark { position: relative; }
+    .joblane .mark::after {
+      content: ""; position: absolute; left: -4%; right: -6%; bottom: .02em; height: .34em;
+      background: var(--c);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 9C30 4 78 1 118 5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 9C30 4 78 1 118 5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    }
+
+    /* Pecia: leaf on forest green, light lowercase wordmark, dotted paper */
+    .pecia { --c-ink: var(--pecia-ink); }
+    .pecia .icon { background: var(--pecia-bg); color: var(--pecia-leaf); border-radius: 16px; }
+    .pecia h3 { font-weight: 400; letter-spacing: -.03em; font-size: 1.55rem; }
+    .pecia .badge { background: var(--pecia-leaf); color: var(--pecia-bg); }
+    .pecia::after {
+      content: ""; top: 0; right: 0; width: 240px; height: 170px;
+      background: radial-gradient(circle, var(--c) 1px, transparent 1.6px) 0 0 / 16px 16px;
+      -webkit-mask: radial-gradient(circle at top right, #000, transparent 70%);
+      mask: radial-gradient(circle at top right, #000, transparent 70%);
+      opacity: .4;
+    }
+
+    /* Scroll Club: ring logo, yellow pill, hard offset shadow like its leaderboard */
+    .scrollclub { --c-ink: var(--scrollclub-ink); }
+    .scrollclub .icon { background: none; }
+    .scrollclub .icon svg { width: 52px; height: 52px; }
+    .scrollclub .sc-tile { fill: var(--scrollclub-bg); stroke: var(--scrollclub-line); stroke-width: 4; }
+    .scrollclub .sc-track, .scrollclub .sc-arc { fill: none; stroke-width: 9; }
+    .scrollclub .sc-track { stroke: var(--scrollclub-track); }
+    .scrollclub .sc-arc { stroke: var(--scrollclub); stroke-linecap: round; }
+    .scrollclub h3 { font-weight: 700; letter-spacing: -.035em; }
+    .scrollclub .badge { background: var(--scrollclub-yellow); color: var(--scrollclub-line); }
+    .card.scrollclub:hover { box-shadow: 8px 8px 0 var(--c); border-color: var(--ink); }
 
     /* ---------- about ---------- */
     .about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
@@ -347,48 +458,56 @@
       <div class="wrap">
         <div class="section-head reveal">
           <h2>What we're building</h2>
-          <p>Five products, each solving one thing well — and each built API-first, with AI woven in responsibly.</p>
+          <p>Six products, each solving one thing well — and each built API-first, with AI woven in responsibly.</p>
         </div>
 
         <div class="grid">
-          <a class="card reveal" style="--c: var(--draftmark)" href="https://draftmark.app/?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=hero-card" target="_blank" rel="noopener">
-            <div class="icon">D</div>
-            <h3>Draftmark</h3>
+          <a class="card reveal draftmark" style="--c: var(--draftmark)" href="https://draftmark.app/?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=hero-card" target="_blank" rel="noopener">
+            <div class="icon" aria-hidden="true">d<span>m</span></div>
+            <h3><span>Draft<em>mark</em></span></h3>
             <div class="domain">draftmark.app</div>
             <p>Share your thinking in markdown. Write, publish, and gather feedback on documents — with a clean API built for people and AI agents alike.</p>
             <span class="more">Visit site <span class="arrow">→</span></span>
           </a>
 
-          <a class="card reveal" style="--c: var(--pixelvault)" href="https://pixelvault.dev/?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=hero-card" target="_blank" rel="noopener">
-            <div class="icon">P</div>
+          <a class="card reveal pixelvault" style="--c: var(--pixelvault)" href="https://pixelvault.dev/?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=hero-card" target="_blank" rel="noopener">
+            <div class="icon"><svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="60" stroke-width="11"/><path stroke-width="9" d="M100 15v21M100 44v112M100 164v21M15 100h21M44 100h112M164 100h21"/></g><circle cx="100" cy="30" r="10" fill="currentColor"/></svg></div>
             <h3>PixelVault</h3>
             <div class="domain">pixelvault.dev</div>
             <p>Agent-first image hosting. Upload images via API and get instant CDN URLs — built for developers and AI workflows.</p>
             <span class="more">Visit site <span class="arrow">→</span></span>
           </a>
 
-          <a class="card reveal" style="--c: var(--contentvitals)" href="https://contentvitals.ai/?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=hero-card" target="_blank" rel="noopener">
-            <div class="icon">C</div>
-            <h3>ContentVitals</h3>
+          <a class="card reveal contentvitals" style="--c: var(--contentvitals)" href="https://contentvitals.ai/?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=hero-card" target="_blank" rel="noopener">
+            <div class="icon"><svg viewBox="0 0 32 32" aria-hidden="true"><polyline points="2,16 8,16 10,10 14,22 18,8 22,20 24,16 30,16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3><span>Content<span class="w">Vitals</span></span></h3>
             <div class="domain">contentvitals.ai</div>
             <p>Your content has vital signs — we monitor them. AI agents catch broken links, decay, and SEO issues, then tell you exactly how to fix them.</p>
             <span class="more">Visit site <span class="arrow">→</span></span>
           </a>
 
-          <a class="card reveal" style="--c: var(--joblane)" href="https://joblane.ai/?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=hero-card" target="_blank" rel="noopener">
-            <div class="icon">J</div>
-            <h3>Joblane</h3>
+          <a class="card reveal joblane" style="--c: var(--joblane)" href="https://joblane.ai/?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=hero-card" target="_blank" rel="noopener">
+            <div class="icon" aria-hidden="true">j</div>
+            <h3><span class="mark">Joblane</span></h3>
             <div class="domain">joblane.ai</div>
             <p>An AI job-application copilot: paste a posting for an honest Apply / Stretch / Skip verdict, then get a tailored CV and cover letter from your real experience — with a reviewer pass showing every change.</p>
             <span class="more">Visit site <span class="arrow">→</span></span>
           </a>
 
-          <a class="card wide reveal" style="--c: var(--pecia)" href="https://pecia.app/?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=hero-card" target="_blank" rel="noopener">
-            <div class="icon">P</div>
-            <h3>Pecia <span class="badge">New</span></h3>
+          <a class="card reveal pecia" style="--c: var(--pecia)" href="https://pecia.app/?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=hero-card" target="_blank" rel="noopener">
+            <div class="icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 26V15a9 9 0 0 1 9-9h5v11a9 9 0 0 1-9 9ZM12 12h8v2h-8Zm0 4h8v2h-8Zm0 4h5v2h-5Z"/></svg></div>
+            <h3>pecia <span class="badge">New</span></h3>
             <div class="domain">pecia.app</div>
             <p>Your library, and what to read next — secondhand. Keep track of what you've read and want to read (paper, Kindle, or borrowed), get recommendations from your own shelves, and let Pecia watch used-book prices for every title, in any edition, with shipping included. Built for Spanish readers.</p>
             <span class="more">Visit site <span class="arrow">→</span></span>
+          </a>
+
+          <a class="card reveal scrollclub" style="--c: var(--scrollclub)" href="https://scrollclub.app/?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=hero-card" target="_blank" rel="noopener">
+            <div class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect class="sc-tile" x="2" y="2" width="60" height="60" rx="16"/><circle class="sc-track" cx="32" cy="32" r="17"/><circle class="sc-arc" cx="32" cy="32" r="17" stroke-dasharray="77 107" transform="rotate(-90 32 32)"/></svg></div>
+            <h3>Scroll Club <span class="badge">Coming soon</span></h3>
+            <div class="domain">scrollclub.app</div>
+            <p>A screen time league for your friends. Everyone shares one daily total — never which apps — the lowest average takes the round, and the highest buys dinner. Plus your own daily goal, with gentle weekly step-downs.</p>
+            <span class="more">Join the waitlist <span class="arrow">→</span></span>
           </a>
         </div>
       </div>
@@ -437,6 +556,7 @@
         <a href="https://contentvitals.ai/?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=footer" target="_blank" rel="noopener">ContentVitals</a>
         <a href="https://joblane.ai/?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=footer" target="_blank" rel="noopener">Joblane</a>
         <a href="https://pecia.app/?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=footer" target="_blank" rel="noopener">Pecia</a>
+        <a href="https://scrollclub.app/?utm_source=rumbolabs.net&utm_medium=referral&utm_campaign=homepage&utm_content=footer" target="_blank" rel="noopener">Scroll Club</a>
       </div>
     </div>
   </footer>
