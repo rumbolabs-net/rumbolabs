@@ -12,7 +12,7 @@ software products:
 |---|---|---|
 | Draftmark | [draftmark.app](https://draftmark.app) | Share your thinking in markdown — write, publish, and gather feedback, with an API for people and AI agents |
 | PixelVault | [pixelvault.dev](https://pixelvault.dev) | Agent-first image hosting — upload via API, get instant CDN URLs |
-| ContentVitals | [contentvitals.ai](https://contentvitals.ai) | AI agents that monitor your content's "vital signs" and tell you how to fix SEO issues |
+| ContentVitals | [contentvitals.ai](https://contentvitals.ai) | Small SEO fixes for your site as pull requests, and an honest answer on whether they worked |
 | Joblane | [joblane.ai](https://joblane.ai) | AI job-application copilot — Apply/Stretch/Skip verdicts plus tailored CV and cover letter |
 | Pecia | [pecia.app](https://pecia.app) | Your reading library and what to read next, secondhand — tracks used-book prices across editions, shipping included (Spanish) |
 
